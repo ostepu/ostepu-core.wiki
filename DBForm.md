@@ -19,7 +19,8 @@ variable name| comment
 :courseid | a course identifier
 :esid | an exercise sheet identifier
 :eid | an exercise identifier
-### The links of the DBForm component
+
+### The links of the component
 link name | call | method | request type | response type | comment
 --- | --- | --- | --- | --- | ---
 out | /query | POST | query | query | calls a component like DBQuery or DBQuery2
