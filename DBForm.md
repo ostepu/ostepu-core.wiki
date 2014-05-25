@@ -1,16 +1,95 @@
 ### The callable resources
-name | call | method | input type | output type | used links | comment
---- |--- | --- | --- | --- | --- | ---
-AddCourse | /course(/) | POST | course,course[] | course,course[] |out | | adds the component to the course
-DeleteCourse | /course/:courseid(/)| DELETE | - | - | out | removes the component from the course
-GetExistsCourseForms | /link/exists/course/:courseid(/)| GET | - | - | out | checks if the component is installed for the course
-EditForm | /form(/form)/:formid(/)| PUT | form | form | out |
-DeleteForm | /form(/form)/:formid(/)| DELETE | - | - | out |
-AddForm | /form(/)| POST | form,form[] | form,form[] | out |
-GetForm | /form(/form)/:formid(/)| GET | - | form | out |
-GetCourseForms | /form/course/:courseid(/)| GET | - | form[] | out |
-GetSheetForms | /form/exercisesheet/:esid(/)| GET | - | form[] | out |
-GetExerciseForms | /form/exercise/:eid(/)| GET | - | form[] | out  |
+
+ |AddCourse 
+--- |---
+**call** | /course(/)
+**method** | POST
+**input type** | course,course[]
+**output type** | course,course[]
+**used links** | out
+**comment** | adds the component to the course
+
+
+ |DeleteCourse 
+--- |---
+**call** | /course/:courseid(/)
+**method** | DELETE 
+**input type** | -
+**output type** | -
+**used links** | out 
+**comment** | removes the component from the course
+
+ |GetExistsCourseForms 
+--- |---
+**call** |  /link/exists/course/:courseid(/)
+**method** | GET 
+**input type** | -
+**output type** | -
+**used links** | out 
+**comment** | checks if the component is installed for the course
+
+ |EditForm 
+--- |---
+**call** | /form(/form)/:formid(/)
+**method** | PUT 
+**input type** | form 
+**output type** | form 
+**used links** | out 
+**comment** | 
+
+ | DeleteForm 
+--- |---
+**call** | /form(/form)/:formid(/)
+**method** | DELETE 
+**input type** | -
+**output type** | -
+**used links** | out
+**comment** | 
+
+ |AddForm 
+--- |---
+**call** | /form(/)
+**method** | POST 
+**input type** | form,form[]
+**output type** | form,form[]
+**used links** | out
+**comment** | 
+
+ | GetForm 
+--- |---
+**call** | /form(/form)/:formid(/)
+**method** | GET 
+**input type** | -
+**output type** | form 
+**used links** | out
+**comment** | 
+
+ | GetCourseForms 
+--- |---
+**call** | /form/course/:courseid(/)
+**method** | GET 
+**input type** | -
+**output type** | form[]
+**used links** | out
+**comment** | 
+
+ | GetSheetForms 
+--- |---
+**call** | /form/exercisesheet/:esid(/)
+**method** | GET 
+**input type** | -
+**output type** | form[]
+**used links** | out
+**comment** | 
+
+ | GetExerciseForms 
+--- |---
+**call** | /form/exercise/:eid(/)
+**method** | GET 
+**input type** | -
+**output type** | form[]
+**used links** | out
+**comment** | 
 
 ### The variables
 variable name| comment
