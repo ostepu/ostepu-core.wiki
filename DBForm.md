@@ -8,6 +8,7 @@
 **output type** | course,course[]
 **used links** | out
 **comment** | adds the component to the course
+- - -
 
 
  |DeleteCourse 
@@ -18,6 +19,7 @@
 **output type** | -
 **used links** | out 
 **comment** | removes the component from the course
+- - -
 
  |GetExistsCourseForms 
 --- |---
@@ -27,6 +29,7 @@
 **output type** | -
 **used links** | out 
 **comment** | checks if the component is installed for the course
+- - -
 
  |EditForm 
 --- |---
@@ -36,6 +39,7 @@
 **output type** | form 
 **used links** | out 
 **comment** | 
+- - -
 
  | DeleteForm 
 --- |---
@@ -45,6 +49,7 @@
 **output type** | -
 **used links** | out
 **comment** | 
+- - -
 
  |AddForm 
 --- |---
@@ -54,6 +59,7 @@
 **output type** | form,form[]
 **used links** | out
 **comment** | 
+- - -
 
  | GetForm 
 --- |---
@@ -63,6 +69,7 @@
 **output type** | form 
 **used links** | out
 **comment** | 
+- - -
 
  | GetCourseForms 
 --- |---
@@ -72,6 +79,7 @@
 **output type** | form[]
 **used links** | out
 **comment** | 
+- - -
 
  | GetSheetForms 
 --- |---
@@ -81,6 +89,7 @@
 **output type** | form[]
 **used links** | out
 **comment** | 
+- - -
 
  | GetExerciseForms 
 --- |---
