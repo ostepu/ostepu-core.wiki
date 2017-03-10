@@ -44,13 +44,13 @@ Eine eingehende Anfrage besteht prinzipiell aus einem gewählten Profil, welches
 
 Um eine Anfrage zu authentifizieren ruft CGate die Zugangsdefinitionen von DBGate ab, um einen externen Aufruf zunächst dahingehend zu prüfen, ob das korrekte Zugangsverfahren genutzt wurde und ob beispielsweise Nutzername und Passwort bei einer HTTP-Authentifizierung korrekt übermittelt wurden.
 
-<img src="Anbindung2.png" width="720"/>
+<img src="Home/Anbindung2.png" width="720"/>
 
 *A: Ablauf einer Anfrage*
 
 Sofern der Zugang bewilligt wird, erfolgt eine Prüfung der aufgerufenen Komponente und des Befehls, wenn auch dieses Kriterium erfüllt wurde, wird die dahinter liegende interne Komponente mit dem eingehenden Befehl aufgerufen und das Resultat zurückgegeben. Der Entscheidungsablauf wird in Abbildung A gezeigt.
 
-<img src="Anbindung.png" width="720"/>
+<img src="Home/Anbindung.png" width="720"/>
 
 *B: die Kommunikation eines externen Service mit OSTEPU*
 
