@@ -1,5 +1,3 @@
-# OSTEPU: Open Source Tutorial and Exercise Platform for Universities
-
 ## interner Zugriff auf Komponenten
 Die Kommunikation zwischen den Komponenten basiert auf einer REST-Schnittstelle. Dadurch ist die interne Schnittstelle identisch zur äußeren. Dabei kommunizieren die Komponenten auf dem Server von OSTEPU also gleichermaßen mit externen Komponenten, sodass wir diese prinzipiell auch für die Kommunikation zwischen OSTEPU und eines anderen Service verwenden können.
 
