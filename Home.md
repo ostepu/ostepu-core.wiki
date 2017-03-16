@@ -57,8 +57,8 @@ In Abbildung B ist die Kommunikation eines externen Service SQaLibur mit OSTEPU 
 ## Komponentenbeschreibungen
 | Übersicht | | | |
 | :-: | :-: | :-: | :-: |
-|[DBUser](../../blob/master/DB/DBUser/info/de.md)|[DBCourse](../../blob/master/DB/DBCourse/info/de.md)|[DBSelectedSubmission](../../blob/master/DB/DBSelectedSubmission/info/de.md)|[DBSubmission](../../blob/master/DB/DBSubmission/info/de.md)|
-|[DBApprovalCondition](../../blob/master/DB/DBApprovalCondition/info/de.md)|[DBBeispiel](../../blob/master/DB/DBBeispiel/info/de.md)|[DBCourseStatus](../../blob/master/DB/DBCourseStatus/info/de.md)|[DBExercise](../../blob/master/DB/DBExercise/info/de.md)|
-|[DBExerciseType](../../blob/master/DB/DBExerciseType/info/de.md)|[DBExternalId](../../blob/master/DB/DBExternalId/info/de.md)|[DBFile](../../blob/master/DB/DBFile/info/de.md)|[DBGroup](../../blob/master/DB/DBGroup/info/de.md)|
-|[DBQuery2](../../blob/master/DB/DBQuery2/info/de.md)|[LOOP](../../blob/master/logic/LOOP/info/de.md)|[LProcessor](../../blob/master/logic/LProcessor/info/de.md)|[DBSetting](../../blob/master/DB/DBSetting/info/de.md)|[DBSession](../../blob/master/DB/DBSession/info/de.md)|[DBExerciseFileType](../../blob/master/DB/DBExerciseFileType/info/de.md)|[DBExerciseSheet](../../blob/master/DB/DBExerciseSheet/info/de.md)|
-|[DBInvitation](../../blob/master/DB/DBInvitation/info/de.md)|[DBMarking](../../blob/master/DB/DBMarking/info/de.md)|
+|[DBUser](../blob/master/DB/DBUser/info/de.md)|[DBCourse](../blob/master/DB/DBCourse/info/de.md)|[DBSelectedSubmission](../blob/master/DB/DBSelectedSubmission/info/de.md)|[DBSubmission](../blob/master/DB/DBSubmission/info/de.md)|
+|[DBApprovalCondition](../blob/master/DB/DBApprovalCondition/info/de.md)|[DBBeispiel](../blob/master/DB/DBBeispiel/info/de.md)|[DBCourseStatus](../blob/master/DB/DBCourseStatus/info/de.md)|[DBExercise](../blob/master/DB/DBExercise/info/de.md)|
+|[DBExerciseType](../blob/master/DB/DBExerciseType/info/de.md)|[DBExternalId](../blob/master/DB/DBExternalId/info/de.md)|[DBFile](../blob/master/DB/DBFile/info/de.md)|[DBGroup](../blob/master/DB/DBGroup/info/de.md)|
+|[DBQuery2](../blob/master/DB/DBQuery2/info/de.md)|[LOOP](../blob/master/logic/LOOP/info/de.md)|[LProcessor](../blob/master/logic/LProcessor/info/de.md)|[DBSetting](../blob/master/DB/DBSetting/info/de.md)|[DBSession](../blob/master/DB/DBSession/info/de.md)|[DBExerciseFileType](../blob/master/DB/DBExerciseFileType/info/de.md)|[DBExerciseSheet](../blob/master/DB/DBExerciseSheet/info/de.md)|
+|[DBInvitation](../blob/master/DB/DBInvitation/info/de.md)|[DBMarking](../blob/master/DB/DBMarking/info/de.md)|
