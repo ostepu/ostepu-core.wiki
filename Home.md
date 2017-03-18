@@ -1,3 +1,19 @@
+Das System wurde 2013 vordergründig durch die Martin-Luther-Universität Halle-Wittenberg als Folgesystem einer bis dahin bestehenden Plattform entwickelt, zur Verwaltung von Übungsaufgaben, Übungsgruppen und Einsendungsbewertungen. Dabei begreift sich das System nicht als umfangreiche Lernplattform, sondern eher als Übungsverwaltung.
+
+Zudem profitiert das System von der langjährigen Erfahrung, auf diesem Gebiet, sodass von Anfang an eine modulare Entwicklung im Vordergrund stand. Die Betreuung und Weiterentwicklung erfolgt dabei durch wechselnde Mithelfende und langfristig eher sporadisch, sodass die verwendeten Technologien auf einen längeren wartungsfreien Betrieb abzielen.
+
+[[Home/Schichtenarchitektur_strikt.png]]
+
+*C: das Schichtenmodell von OSTEPU*
+
+Das System unterteilt seine Bestandteile dabei zunächst logisch, wie in Abbildung C dargestellt, innerhalb einer Schichtenarchitektur, welche eigene Entwicklungsgruppen darstellen und damit durchaus unterschiedlich in ihrer konkreten Umsetzung sind.
+
+Ein großer Teil der inneren Logik besteht dabei aus voneinander getrennten Mikroservices, welche eine feste, klar abgegrenzte Aufgabe erledigen, sodass größere Aufgaben, wie in Abbildung D dargestellt, durch die Verschaltung kleinerer Module erledigt werden.
+
+[[Home/Aufgabe2.png]]
+
+*D: die Bearbeitung einer Aufgabe in OSTEPU*
+
 ## interner Zugriff auf Komponenten
 Die Kommunikation zwischen den Komponenten basiert auf einer REST-Schnittstelle. Dadurch ist die interne Schnittstelle identisch zur äußeren. Dabei kommunizieren die Komponenten auf dem Server von OSTEPU also gleichermaßen mit externen Komponenten, sodass wir diese prinzipiell auch für die Kommunikation zwischen OSTEPU und eines anderen Service verwenden können.
 
