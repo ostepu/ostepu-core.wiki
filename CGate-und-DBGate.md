@@ -26,9 +26,9 @@ Die Zugangsdaten setzen sich aus dem `Profil`, der `Zugangsmethode` und den `Reg
 
 Dabei besitzt ein `Profil` stets mehrere `Zugangsmethoden` und `Regeln`, sodass die Regeln beispielsweise jedoch nicht für mehrere Profile verwendet werden können. Wenn man eine Regel oder Zugangsmethode für mehrere Profile verwenden möchte, dann müssen die Einträge entsprechend kopiert und an das Profil gehangen werden. Damit soll verhindert werden, dass Regeln beispielsweise ohne das Wissen anderer Profile geändert werden und sich damit auf mehrere Profile auswirken, wodurch es zu Sicherheitsproblemen kommen könnte.
 
-Wichtig: Wenn diese Profile über den Installationsassistenten synchronisiert werden, dann werden existierende Profile vor dem Überschreiben zunächst gelöscht.
+:exclamation: Wichtig: Wenn diese Profile über den Installationsassistenten synchronisiert werden, dann werden existierende Profile vor dem Überschreiben zunächst gelöscht.
 
-Wichtig: Wenn Sie ein Profil hinzufügen oder löschen bzw. neue Komponenten über die Regeln ansprechen, dann muss die Komponenteninstallation im Installationsassistenten erneut ausgeführt werden, weil hierbei zusätzliche Komponenten erzeugt werden.
+:exclamation: Wichtig: Wenn Sie ein Profil hinzufügen oder löschen bzw. neue Komponenten über die Regeln ansprechen, dann muss die Komponenteninstallation im Installationsassistenten erneut ausgeführt werden, weil hierbei zusätzliche Komponenten erzeugt werden.
 Dabei wird immer eine Komponente als Kombination aus Profil+Komponente erstellt. Wenn ein Profil dann bereits ein solches Interface für eine Komponente besitzt, dann können beliebig weitere Regeln zwischen diesem Profil und dieser Komponente definiert werden.
 
 ### Profile
@@ -86,7 +86,7 @@ Damit ist also in `GA_login` der gewollte Token einzutragen, dieser kann bis zu 
 Eine Regeln grenzt die aufrufbaren Befehle ein. Dabei würde beispielsweise in einem Aufruf `http://meineURL/uebungsplattform/DB/CGate/interface/public/CHelp/status` der eigentliche Aufruf aus `/CHelp/status` bestehen.
 Es wäre dann `CHelp` die aufzurufende Komponente und `/status` der eigentliche Befehl wäre.
 
-Die Regeln werden in der Datenbanktabelle `gaterule` verwaltet. Sie müssen beim Anlegen einer neuen Regel immer die `GP_id` angeben, welche sich auf ein `gateprofile` bezieht.
+Die Regeln werden in der Datenbanktabelle `gaterule` verwaltet. Sie müssen beim Anlegen einer neuen Regel immer die `GP_id` angeben, welche sich auf ein `gateprofile` bezieht. Die `GR_id` wird automatisch vergeben.
 
 [[CGate/gaterule.png]]
 
