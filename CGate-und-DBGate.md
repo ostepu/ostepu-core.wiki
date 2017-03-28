@@ -43,6 +43,41 @@ Die Profile werden in der Datenbanktabelle `gateProfile` für die gesamte Plattf
 
 Zum Anlegen eines neuen Profils ist prinzipiell nur ein neuer Name `GP_name` notwendig, die `GP_id` wird automatisch vergeben. Wenn man anderen mitteilen möchte, dass die Regeln dieses Profils nicht nachbearbeitet werden sollten, dann kann `GP_readonly` gesetzt werden (ist nur eine Konvention und wird vor allem durch den Installationsassistenten verwendet, welcher Profileinträge von Komponenten einsammelt und damit sicherstellen will, dass kein Mensch in seinen Daten herum werkelt).
 
+#### Standardprofile
+
+Es gibt bereits Profilbezeichnungen, welche durch Komponenten befüllt und mit einer gewissen Absicht angelegt werden.
+
+##### public
+
+Das Profil `public` ist für Aufrufe vorgesehen, welche unbedenklich ohne Authentifizierung aufgerufen werden können.
+Zu diesem Profil wird durch den Installationsassistenten bereits eine Authentifizierung mit `noAuth` eingetragen, sodass die hier enthaltenen Befehle auch direkt genutzt werden können.
+
+Beispiel für solche Befehle sind:
+
+GET http://meineURL/uebungsplattform/DB/CGate/interface/public/CHelp/status
+Dieser Befehl erlaubt die Abfrage, ob die Übungsplattform erreichbar ist und die Datenbank auch angefragt werden kann.
+
+GET http://meineURL/uebungsplattform/DB/CGate/interface/public/CSystem/timestamp
+Wenn man den aktuellen Zeitstempel erhalten möchte oder einfach nur einen Aufruf als Platzhalter benötigt.
+
+GET http://meineURL/uebungsplattform/DB/CGate/interface/public/CHelp/help/:path+
+Diese Aufrufe erlauben den Zugriff auf die Dateien des Hilfesystems.
+
+GET http://meineURL/uebungsplattform/DB/CGate/interface/public/FSBinder/:signature/:folder/:a/:b/:c/:file/:filename
+Damit man die Dateien des Dateisystems abfragen kann (wobei man hierbei einen von OSTEPU generierten Link mit Signatur benötigt).
+
+##### readonly
+
+Die Befehle in diesem Profil sollen Anfragen sein, welche den Zustand des Systems nicht ändern.
+
+##### general
+
+Dieses Profil enthält die Befehle von `readonly` und zusätzlich auch schreibende Aufrufe.
+
+##### develop
+
+Das Profil `develop` umfasst die Befehle von `general` und auch die Systemaufrufe der Komponenten, über welche die Installation dieser vorgenommen werden.
+
 ### Authentifizierungsmethoden
 
 Damit ein Befehl ausgelöst werden kann, muss eine entsprechende Anmeldung bei CGate erfolgen. Man kann also Profile und Regeln anlegen, welche aber ohne eine konkrete Authentifizierung nicht funktionsfähig sind.
