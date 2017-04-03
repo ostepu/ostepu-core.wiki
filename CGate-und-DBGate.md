@@ -118,7 +118,7 @@ Damit ist also in `GA_login` der gewollte Token einzutragen, dieser kann bis zu 
 
 ### Regeln
 
-Eine Regeln grenzt die aufrufbaren Befehle ein. Dabei würde beispielsweise in einem Aufruf `http://meineURL/uebungsplattform/DB/CGate/interface/public/CHelp/status` der eigentliche Aufruf aus `/CHelp/status` bestehen.
+Eine Regel grenzt die aufrufbaren Befehle ein. Dabei würde beispielsweise in einem Aufruf `http://meineURL/uebungsplattform/DB/CGate/interface/public/CHelp/status` der eigentliche Aufruf aus `/CHelp/status` bestehen.
 Es wäre dann `CHelp` die aufzurufende Komponente und `/status` der eigentliche Befehl wäre.
 
 Die Regeln werden in der Datenbanktabelle `gaterule` verwaltet. Sie müssen beim Anlegen einer neuen Regel immer die `GP_id` angeben, welche sich auf ein `gateprofile` bezieht. Die `GR_id` wird automatisch vergeben.
