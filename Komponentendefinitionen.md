@@ -6,7 +6,7 @@ Der Aufbau einer Komponente wird in der zugehörigen `Components.json` beschriebe
 
 - `name` Der Name der Komponente (dieser muss eindeutig sein)
 
-- `version` Die Versionsnummer wird für die Überprüfung der `requirements` von Paketen (eventuell auch Komponente) benötigt. Dabei sollten die einzelnen Versionssegmente durch einen `.` (Punkt) getrennt werden. \nicht
+- `version` Die Versionsnummer wird für die Überprüfung der `requirements` von Paketen (eventuell auch Komponente) benötigt. Dabei sollten die einzelnen Versionssegmente durch einen `.` (Punkt) getrennt werden. :exclamation: keine Verwendung :exclamation:
 
 - `classFile` Sofern die Komponente auch als Objekt aufrufbar sein soll, muss der Name der Klassendatei und der Name der aufzurufenden Klasse angegeben werden.
 
@@ -22,9 +22,10 @@ Der Aufbau einer Komponente wird in der zugehörigen `Components.json` beschriebe
 
 - `option` Hier können eventuelle Einstellungsmöglichkeiten der Komponenten durch `,` (Komma) getrennt aufgelistet werden.
 
-- `links` Hier werden Verbindungen von dieser Komponente, zu anderen Komponenten, beschrieben.
+- `initialization` Dieser Wert kann auf 'virtual' gesetzt werden, sodass keine Komponenteninstallation angewendet wird (diese Komponente wird also irgendwie anderweitig eingerichtet).
 
-    
+- `links` Hier werden Verbindungen von dieser Komponente, zu anderen Komponenten, beschrieben (:exclamation: obwohl es ein Array ist, sollte hier nur ein Eintrag angegeben werden :exclamation:).
+
     - `name` Der Name des Ausgangs. Dieser Name wird von anderen Komponenten verwendet, wenn sich diese mit diesem Ausgang verbinden wollen.
     
     - `target` Hier kann eine einzelne Komponente oder eine Liste von Bezeichner genannt werden, zu denen sich diese Komponente an diesem Ausgang verbinden möchte. Die Aufzählung kann aber auch leer bleiben, sofern der Ausgang nur für das Anknüpfen anderer bereitgestellt werden soll.
@@ -41,8 +42,7 @@ Der Aufbau einer Komponente wird in der zugehörigen `Components.json` beschriebe
 
 #### Beispiel
 
-\begin{minipage}{\textwidth}
-\begin{lstlisting}
+``` JSON
 {
     "name": "SampleA",
     "version": "1.0",
@@ -73,23 +73,25 @@ Der Aufbau einer Komponente wird in der zugehörigen `Components.json` beschriebe
         }
     ]
 }
-\end{lstlisting}
-\end{minipage}
+```
 
-\tbild{KomponentenDefinitionBeispiel.png}{`SampleC} ist über den Ausgang `outB` mit `SampleA` verbunden und `SampleA` über `outA` mit `SampleB`}{}
+[[Komponentendefinitionen/KomponentenDefinitionBeispiel.png]]
+
+*B: `SampleC` ist über den Ausgang `outB` mit `SampleA` verbunden und `SampleA` über `outA` mit `SampleB`*
+
 
 ### Kopien
 
 Es gibt Komponenten, welche die Definition weiterer Komponenten durch das hinzufügen eines eindeutigen Präfixes erlauben. Dabei kann die Kopie mitunter eigene Tabellen (auf Datenbanken bezogen) oder Pfade verwenden. Beispiele für solche kopierbare Komponenten sind `CAbstract` und `DBAttachment2`.
 
-- `CAbstract` Diese Komponente erstellt lediglich eine `cconfig.json` Datei an dem unter `option` -> `confPath=Datei} angegebenen Ort, mit den zugehörigen Verbindungen.
+- `CAbstract` Diese Komponente erstellt lediglich eine `cconfig.json` Datei an dem unter `option` -> `confPath=Datei` angegebenen Ort, mit den zugehörigen Verbindungen.
 
 - `DBAttachment2` Hierbei erhält die neue Komponente eigene Tabellen, entsprechend dem Muster `attachment_Komponentenname`.
 
 
 #### Beispiel
-\begin{minipage}{\textwidth}
-\begin{lstlisting}
+
+``` JSON
 {
   "name":"SampleA",
   "version":"1.0",
@@ -101,7 +103,9 @@ Es gibt Komponenten, welche die Definition weiterer Komponenten durch das hinzuf
     {"name":"request","target":"","links":[]}
   ]
 }
-\end{lstlisting}
-\end{minipage}
+```
 
-\tbild{VererbungBeispiel.png}{`SampleA} ist eine Kopie von `SampleB`, wobei Sample A einen zusätzlichen Ausgang `request` definiert}{}
+[[Komponentendefinitionen/VererbungBeispiel.png]]
+
+*A: `SampleA` ist eine Kopie von `SampleB`, wobei Sample A einen zusätzlichen Ausgang `request` definiert*
+

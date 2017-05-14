@@ -60,3 +60,30 @@ Die Befehle unter `path` enthalten die festen Bestandteile und `:placeholderName
 eine beliebige Anzahl von durch `/` getrennten Elementen bestehen können (diese werden an die `callback`-Funktion als Array übergeben).
 Es können auch optionale Teile angegeben werden, mittels `(/:optional)`, was einen Platzhalter mit dem Name `optional` definiert, welcher
 aber nicht im Aufruf angegeben werden muss.
+
+## Platzhalter definieren
+
+Sie können die verwendeten Platzhalter auch mit regulären Ausdrücken einschränken.
+
+- placeholder Dieses Array enthält die Definitionen der Platzhalter
+    
+    - name Der Name des betroffenen Platzhalter (dieser muss in dem Befehl unter `path` existieren).
+    
+    - regex Dieser reguläre Ausdruck muss für den Platzhalter erfüllt werden, ansonsten gibt es einen Fehler (HTTP-Status: 500)
+
+#### Beispiel
+
+``` JSON
+[
+    {
+        "name": "getUser",
+        "callback": "getMatch",
+        "singleOutput": "TRUE",
+        "outputType": "User",
+        "inputType": "",
+        "method": "GET",
+        "placeholder":[{"name":"userid","regex":"%^([a-zA-Z0-9äöüÄÖÜß]+)$%"}],
+        "path": "/user/user/:userid"
+    }
+]
+```
