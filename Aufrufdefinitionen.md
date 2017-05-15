@@ -1,5 +1,3 @@
-## Aufrufdefinitionen
-
 Sie können anderen Komponenten und Entwicklern Aufrufe anbieten, welche in der `Commands.json` der entsprechenden Komponente definiert werden.
 
 ### Aufbau
@@ -16,7 +14,7 @@ Sie können anderen Komponenten und Entwicklern Aufrufe anbieten, welche in der `
 
 - `path` Der Befehl zum Aufruf dieser Funktion (URI).
 
-- `singleOutput` Der default ist `false`. Wenn man es auf "TRUE" setzt, dann wird sichergestellt, dass das Ausgabeobjekt vor dem `json_encode` auf ein Objekt reduziert wird.
+- `singleOutput` Der default ist `false`. Wenn man es auf `TRUE` setzt, dann wird sichergestellt, dass das Ausgabeobjekt vor dem `json_encode` auf ein Objekt reduziert wird.
 
 ### Beispiel
 

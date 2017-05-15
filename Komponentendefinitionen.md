@@ -1,5 +1,3 @@
-## Komponentendefinitionen
-
 Der Aufbau einer Komponente wird in der zugehörigen `Components.json` beschrieben.
 
 ### Aufbau
