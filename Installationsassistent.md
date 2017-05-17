@@ -48,7 +48,7 @@ Der Inhalt könnte wie nachfolgend aussehen.
 }
 ```
 
-Wenn Sie weitere Informationen dazu suchen, finden Sie diese auf der Wiki-Seite zum Thema [Paketdefinitionen](../Paketdefinitionen).
+Wenn Sie weitere Informationen dazu suchen, finden Sie diese auf der Wiki-Seite zum Thema [Paketdefinitionen](Paketdefinitionen).
 
 [[Installationsassistent/mynewsegmentPackage.png]]
 
@@ -67,7 +67,6 @@ Der Ordner `install/segments/ext_mynewsegment/` kann nun mit den nötigen Dateie
 Die `segment.json` beschreibt das Segment, sodass der Installationsassistent weiß, was er damit anfangen soll. Sie erstellen
 dazu in Ihrem Repository die Datei `segment.json` und befüllen sie mit dem nachfolgenden Beispiel.
 
-<kbd>
 ``` JSON
 [{
     "name": "myNewSegment",
@@ -85,7 +84,6 @@ dazu in Ihrem Repository die Datei `segment.json` und befüllen sie mit dem nach
 ```
 
 *segment.json*
-</kbd>
 
 Diese sagt dem Installationsassistenten nun, dass es hier ein Segment mit dem Namen `myNewSegment` gibt, welches er per include (run) einbinden soll
 (aus der Datei `myNewSegment.php`), mit dem Klassennamen `myNewSegment`.
@@ -102,7 +100,7 @@ Der Aufbau der Datei sieht wie nachfolgend aus:
 
     - `type` das Format/Typ des Segments (hier geht nur `php`)
     
-##### die Einsellungen für den `type` = `php`
+##### die Einsellungen für `type` = `php`
 
     - `params` für den `type` können hier die Parameter (Aufrufparameter) eingestellt werden
     
@@ -119,7 +117,6 @@ Man kann theoretisch auch mehrere Segmente in einer Datei beschreiben (daher ist
 Wenn in der `segment.json` der `type` auf `php` gesetzt wurde, dann müssen wir in unserem Repository noch eine entsprechene
 PHP-Datei erstellen. Dazu legen Sie in ihrem Repository/Verzeichnis die `myNewSegment.php` an.
 
-<kbd>
 ``` PHP
 <?php
 class myNewSegment {
@@ -153,18 +150,129 @@ class myNewSegment {
 ```
 
 *myNewSegment.php*
-</kbd>[
 
-[Installationsassistent/mynewsegmentWorkingA.png]]
+Wir können das neue Segment nun bereits im Installationsassistenten in Aktion sehen. Sie finden es dort unter
+`Einstellungen` ganz oben auf der Seite (im `Hauptbereich` des Installationsassistenten).
+
+[[Installationsassistent/mynewsegmentWorkingA.png]]
 
 *B: das Segment arbeitet*
 
+Sie können hier bereits den Wert des Feldes `Name:` ändern (die Werte werden gespeichert, wenn man den Bereich `Einstellungen` erneut aufruft oder
+eine andere Seite des Installationsassistenten aufruft).
 
-### Ereignisse
+Die Einstellungsmöglichkeiten und Klassenmethoden dieses Beispielsegments werden nachfolgend genauer erklärt, sodass Sie Ihr Segment noch mit weiterer
+Funktionalität ausstatten können.
 
+************************************************************************************************************************
 
+## Aufbau der Segmentdatei (.php)
 
-### Bereiche
+Die Klasse der Segmentdatei (wir haben sie in unserem Beispiel unter `install/segments/ext_mynewsegment/myNewSegment.php` angelegt), 
+muss einige verpflichtende Bestandteile enthalten.
+
+#### der Name des Segments (muss einmalig sein)
+
+``` PHP
+public static $name = 'myNewSegment';
+```
+
+#### das Eventflag
+
+``` PHP
+public static $installed = false;
+```
+
+Wenn der Installationsassistent die Installationsmethode dieses Segments aufruft bzw. eine Ereignis für dieses Segment auslöst, dann
+wird `$installed=true` gesetzt, sodass wir prüfen können, ob ein Event ausgelöst wurde (wir wissen aber nicht welches).
+
+#### die Zielseite
+
+``` PHP
+public static $page = 1;
+```
+
+Wir können auswählen, auf welcher Seite wir gezeichnet werden wollen (wenn also die richtige Seite im Installationsassistenten offen ist, dann
+wird unser `show` aufgerufen).
+
+Es gibt eine Reihe von vordefinierten Seitennummern:
+
+`Informationen` => 0
+
+`Einstellungen` => 1
+
+`Datenbank` => 2
+
+`Komponenten` => 3
+
+`Plattform` => 4
+
+`Zugangsdaten` => 5
+
+`Systembestandteile` => 6
+
+`Komponenten` => 7
+
+`Entwicklung` => 8
+
+Zudem wird die `show`-Methode auch aufgerufen, wenn ein Ereignis (siehe Events) von unserem Segment ausgelöst wird.
+
+#### die Seitenanordnung
+
+``` PHP
+public static $rank = 100;
+```
+
+Sie können die Position ihres gezeichneten Inhalts (im Vergleich zu anderen Inhalten) anorden. Dabei bedeutet ein niedriger `rank` ein
+frühe Ausführung und eine hoher `rank` einen späteren Aufruf (der Standardwert ist `100`).
+
+#### das Aktivierungsflag
+
+``` PHP
+public static $enabledShow = true;
+```
+
+Sie können dem Installationsassistenten auch mitteilen, dass er die `show` Methode des Segment's ignorieren soll, indem sie `$enabledShow = false` setzen.
+
+##### die Ereignisse/Events
+
+``` PHP
+public static $onEvents = array(
+    '0' => array(
+        'name' => 'Beispielname',
+        'event' => array(
+            'actionInstallBeispielname', // vom Segment selbst gewaehlter Ausloeser
+            'install', // bei der Installation
+            'update', // bei einer Aktualisierung
+            'page'), // beim Seitenaufruf
+        'procedure' => 'install' // die im Installationsfall aufzurufende Funktion
+    )
+);
+```
+Sie können Ereignisse festlegen, durch welche bestimmte Methoden Ihres Segment's aufgerufen werden sollen (beim Auslösen wird anschließend auch
+die `show` aufgerufen).
+
+Der Aufbau eines solchen Ereigniseintrages sieht folgendermaßen aus:
+
+- `name` der Name des Events (wird auch benötigt, um die Resultate des Aufrufs auszuwerten)
+
+- `event` Sie können hier die Bezeichner der Ereignisse eintragen, welche das Ereignis auslösen sollen. Es gibt eine Reihe
+von Standardbezeichner.
+
+    - `install` (für einen allgemeinen Installationsorgang)
+    
+    - `update` (wenn die Schaltfläche `Aktualisierung` gedrückt wird)
+    
+    - `page` (sobald die Seite des Segments aufgerufen wird)
+
+- `procedure` Dieser Eintrag ist optional (der Standardwert ist `ìnstall`). Sie geben hier den Namen der Methode (static und innerhalb der Klasse) an,
+welche aufgerufen werden soll, wenn eines der Ereignisse getroffen wird
+
+:exclamation: Achtung: jedes Segment benötigt mindestens den Eintrag `public static $onEvents = array();`, selbst wenn Sie keine Ereignisse nutzen möchten.
+
+********************************************************************************************************************
+
+## Fensterbereiche
 
 [[Installationsassistent/Bereiche.png]]
 
@@ -247,6 +355,7 @@ public static function getSettingsBar(&$data) {
 }
 ```
 
+***************************************************************************************************************
 
 ## Sammelaufrufe
 
@@ -264,6 +373,8 @@ public static function getUserInterfaceSettings($data) {
     return $result;
 }
 ```
+
+***************************************************************************************************************
 
 ## Konstanten
 
@@ -287,6 +398,7 @@ true = Zugang gewährt, false = Zugang verboten
 
 `array Einstellungen::$segments`
 
+***************************************************************************************************************
 
 ## Sprache
 
