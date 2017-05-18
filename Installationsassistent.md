@@ -48,7 +48,7 @@ Der Inhalt könnte wie nachfolgend aussehen.
 }
 ```
 
-Wenn Sie weitere Informationen dazu suchen, finden Sie diese auf der Wiki-Seite zum Thema [Paketdefinitionen](Paketdefinitionen).
+Wenn Sie weitere Informationen dazu suchen, finden Sie diese unter [Paketdefinitionen](Paketdefinitionen).
 
 [[Installationsassistent/mynewsegmentPackage.png]]
 
