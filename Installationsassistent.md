@@ -466,7 +466,7 @@ Sie können die Platzhaler nun in Ihrem Segment nutzen. Das Laden der Sprachdate
 ``` PHP
 $langTemplate = 'mynewsegment'; // verweist auf die mynewsegment_de.json
 
-//              Standardsprache, Dateiname,         ini/jsin, Pfad
+//              Standardsprache, Dateiname         ,ini/json, Pfad
 Language::loadLanguageFile('de', self::$langTemplate, 'json', dirname(__FILE__) . '/');
 
 // in der Sprachdatei ->    Oberbereich,  Feld  , Sprachdateizeiger                               
