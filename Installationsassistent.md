@@ -448,7 +448,7 @@ true = Zugang gewährt, false = Zugang verboten
 ## Sprache
 
 Der Installationsassistent nutzt ebenfalls den Sprachassistenten aus `Assistants/Language.php`. Für unser Beispiel können Sie in Ihrem
-Repository unter `languages/` bzw. unter `install/segments/ext_mynewsegment/languages/` ein Sprachdatei mit dem Name `mynewsegment_de.json` anlegen.
+Repository unter `languages/` bzw. unter `install/segments/ext_mynewsegment/languages/` eine Sprachdatei mit dem Namen `mynewsegment_de.json` anlegen.
 
 ``` JSON
 {  
@@ -460,7 +460,7 @@ Repository unter `languages/` bzw. unter `install/segments/ext_mynewsegment/lang
 
 *mynewsegment_de.json*
 
-Sie können die Platzhaler nun in Ihrem Segment nutzen. Das Laden der Sprachdatei (`loadLanguageFile`) können Sie auch in der
+Sie können die Platzhalter nun in Ihrem Segment nutzen. Das Laden der Sprachdatei (`loadLanguageFile`) können Sie auch in der
 `init` Methode (also einmalig) integrieren.
 
 ``` PHP
