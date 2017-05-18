@@ -1,3 +1,7 @@
+## das globale LogLevel einstellen
+
+siehe #308
+
 ## Den Logger nutzen
 
 Um Informationen nachvollziehbar speichern zu können, wurde eine Logger Klasse angelegt, diese finden Sie unter `Assistants/Logger.php`.
