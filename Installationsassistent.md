@@ -274,13 +274,30 @@ welche aufgerufen werden soll, wenn eines der Ereignisse getroffen wird
 
 ## Fensterbereiche
 
+Der Installationsassistent besteht aus verschiedenen Bereichen, in den Sie Inhalte einfügen können.
+
 [[Installationsassistent/Bereiche.png]]
 
 *C: die Bereiche des Installationsassistenten*
 
+Der Istallationsassistent besteht prinzipiell aus den Bereichen Informationsleiste, Hauptbereich und Einstellungsübersicht. Zudem kann eine
+Initialisierungsmethode angegeben werden, welche vor den Bereichen aufgerufen wird.
+
 #### Initialisierung
 
+Die Initialisierung wird vor den anderen Bereichen aufgerufen.
+
 `Klasse:init(boolean $console, array $data, boolean $fail, String $errno, String $error);`
+
+- `$console` gibt an, ob der Installationsassistent über die Konsole aufgerufen wurden (true = ja)
+
+- `$data` die Daten des Installationsassistenten (enthält auch alle gesetzten Daten der Segmente)
+
+- `$fail` Sie könne dieses Feld auf `true` setzen, wenn es bei Ihnen einen Fehler gab
+
+- `$errno` wenn es in Ihrem Segment einen Fehler gab, dann können Sie hier eine Fehlernummer angeben
+
+- `$error` wenn es in Ihrem Segment einen Fehler gab, dann können Sie hier den Fehlertext angeben
 
 ``` PHP
 public static function init($console, &$data, &$fail, &$errno, &$error) {
@@ -288,9 +305,7 @@ public static function init($console, &$data, &$fail, &$errno, &$error) {
     Language::loadLanguageFile('de', self::$langTemplate, 'json', dirname(__FILE__) . '/');
     $def = self::getDefaults();
 
-    $text = '';
-    $text .= Design::erstelleVersteckteEingabezeile($console, $data['GITLAB']['gitLabUrl'], 'data[GITLAB][gitLabUrl]', $def['gitLabUrl'][1], true);
-    $text .= Design::erstelleVersteckteEingabezeile($console, $data['GITLAB']['private_token'], 'data[GITLAB][private_token]', $def['private_token'][1], true);
+    $text = Design::erstelleVersteckteEingabezeile($console, $data['GITLAB']['gitLabUrl'], 'data[GITLAB][gitLabUrl]', $def['gitLabUrl'][1], true);
     echo $text;
 }
 ```
@@ -298,6 +313,10 @@ public static function init($console, &$data, &$fail, &$errno, &$error) {
 #### Informationsleiste
 
 `Klasse:showInfoBar(array $data);`
+
+Sie können in diesem Bereich direkt Html-Code ausgeben.
+
+Beispielmethode:
 
 ``` PHP
 public static function showInfoBar(&$data) {
@@ -317,6 +336,12 @@ public static function showInfoBar(&$data) {
 #### Hauptbereich
 
 `Klasse:show(boolean $console, array $result, array $data);`
+
+- `$result` enthält das Ergebnis der Ereignisaufrufe (werden in diesem Array anhand der Namen der Ereignisse unterteilt)
+
+Sie müssen den Inhalt in diesem Bereich direkt als HTML-Code ausgeben. Dazu können Sie die Methoden der `Design` Klasse nutzen.
+
+Beispielmethode:
 
 ``` PHP
 public static function show($console, $result, $data) {
@@ -342,30 +367,50 @@ public static function show($console, $result, $data) {
 
 `Klasse:getSettingsBar(array $data);`
 
+In diesem Bereich können Sie nur ein Array mit Werten zurückgeben, welche dann durch den Assistenten gerendert werden.
+
+Beispielmethode:
+
 ``` PHP
 public static function getSettingsBar(&$data) {
     // enthält die Standardwerte
     $defaultValues = array('db_name' => 'database','db_path' => 'localhost ','db_user' => 'root');
-    $res = array(
+    return array(        // Titel         , aktueller Wert        , Standardwert
         'db_name' => array('Datenbankpfad', $data['DB']['db_name'], $defaultValues['db_name']),
         'db_path' => array('Datenbankpfad', $data['DB']['db_path'], $defaultValues['db_path']),
         'db_user' => array('Datenbankadministrator', $data['DB']['db_user'], $defaultValues['db_user'])
     );
-    return $res;
 }
 ```
+
+Aufbau der Einträge:
+
+Jeder Eintrag besteht aus einem Titel, dem aktuellen Wert und dem Standardwert (wenn der aktuelle Wert und der Standardwert identisch sind,
+dann wird dadurch ein Hinweis generiert). Sie können den Indexnamen beliebig bezeichnen, er hat keinen Einfluss.
+
+
 
 ***************************************************************************************************************
 
 ## Sammelaufrufe
 
+Es gibt die Möglichkeit, Sammelaufrufe an alle Segmente zu stellen. Dabei prüft der Installationsassistent, ob ein Segment eine
+bestimmte statische Methode anbietet und ruft diese dann auf.
+
 ### der Sammler
+
+Das nachfolgende Beispiel zeigt, wie jemand von den übrigen Segmenten die Methode `getUserInterfaceSettings` aufrufen lässt. Dabei
+übergibt er `$data` als Parameter und schließt sein eigenes Segment von diesem Aufruf aus, mittels `array(__CLASS__)`.
 
 ``` PHP
 $externalSettings = Installation::collect('getUserInterfaceSettings',$data, array(__CLASS__));
 ```
 
 ### die eingesammelte Methode
+
+Wenn Sie den Sammelaufruf eines anderen Segments bedienen wollen, dann müssen Sie lediglich die entsprechende Methode in Ihr
+Segment aufnehmen. Der Aufbau der Rückgabe ist nicht allgemein geregelt und wird daher durch den Sammelaufruf bzw. die spätere 
+Auswertung vorgegeben.
 
 ``` PHP
 public static function getUserInterfaceSettings($data) {
@@ -402,7 +447,28 @@ true = Zugang gewährt, false = Zugang verboten
 
 ## Sprache
 
-// Assistants/Language.php
-$langTemplate = 'GitLab';
+Der Installationsassistent nutzt ebenfalls den Sprachassistenten aus `Assistants/Language.php`. Für unser Beispiel können Sie in Ihrem
+Repository unter `languages/` bzw. unter `install/segments/ext_mynewsegment/languages/` ein Sprachdatei mit dem Name `mynewsegment_de.json` anlegen.
+
+``` JSON
+{  
+   "main":{  
+      "title":"mein Titel"
+   }
+}
+```
+
+*mynewsegment_de.json*
+
+Sie können die Platzhaler nun in Ihrem Segment nutzen. Das Laden der Sprachdatei (`loadLanguageFile`) können Sie auch in der
+`init` Methode (also einmalig) integrieren.
+
+``` PHP
+$langTemplate = 'mynewsegment'; // verweist auf die mynewsegment_de.json
+
+//              Standardsprache, Dateiname,         ini/jsin, Pfad
 Language::loadLanguageFile('de', self::$langTemplate, 'json', dirname(__FILE__) . '/');
-String $text = Installation::Get('gitLabIntegration', 'gitLabUrl', self::$langTemplate);
+
+// in der Sprachdatei ->    Oberbereich,  Feld  , Sprachdateizeiger                               
+String $text = Installation::Get('main', 'title', self::$langTemplate);
+```
