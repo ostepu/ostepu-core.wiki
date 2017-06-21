@@ -52,7 +52,7 @@ Dieser Beispielaufruf fragt alle Nutzerdaten der Plattform ab und wandelt diese 
 ### Assistants/Model.php
 
 Wenn die eigene Komponente mittels der `Model.php` entwickelt wurde und die Aufrufziele in der zugehörigen `Component.json` definiert wurden, dann
-können diese Aufrufmethoden genutzt werden.
+können diese Aufrufmethoden genutzt werden (siehe [Komponentendefinitionen](Komponentendefinitionen)).
 
 Dazu wird der Zielaufruf zunächst in der `Component.json` definiert, sodass man die Zielkomponente direkt angiebt oder einer anderen Komponente
 die Möglichkeit gibt, sich dort einzutragen.
@@ -89,6 +89,10 @@ if ($result['status'] == 200){
 *PHP-Datei der Komponente*
 
 Dieser Beispielaufruf fragt alle Nutzerdaten der Plattform ab und wandelt diese im Erfolgsfall in ein JSON-Objekt um.
+
+Signatur:
+
+`Model::call($linkName, $params, $body, $positiveStatus, callable $positiveMethod, $positiveParams, callable $negativeMethod, $negativeParams);`
 
 Beispielaufruf (2):
 
