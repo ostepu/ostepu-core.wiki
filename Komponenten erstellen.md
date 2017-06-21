@@ -1,7 +1,7 @@
 
 Wir wollen nun eine neue Komponente enwickeln und nennen diese `myNewComponent`. Dabei werden wir diese mit `PHP` entwerfen und 
 auf die `Assistants/Model.php` zurückgreifen. Zudem gibt es bereits ein fertiges Beispiel unter `DB\DBBeispiel`. Zudem kann auch die `DB\CSystem` als einfaches 
-Beispiel genutzt werden (erlaubt lediglich die Abfrage eines Zeitstempels über `GET /timestamp`.
+Beispiel genutzt werden (erlaubt lediglich die Abfrage eines Zeitstempels über `GET /timestamp`).
 
 Die neue Komponente soll dabei unabhängig vom restlichen System entwickelt werden. Dazu legen wir uns zunächst ein neues Repository auf
 `github.com` unter dem Namen `http://github.com/myname/mynewcomponent` (Beispielname entspreechend Ihrem Account) an. Der Installationsassistent
@@ -9,10 +9,11 @@ wird die Dateien der Komponente `myNewComponent` dann später von dort beziehen 
 
 ### die Komponente registrieren
 
-Damit unsere Komponente über den Installationsassisten installiert werden kann, müssen wir diese in einem Paket anmelden (weitere Informationen in der zugehörigen Wiki-Seite).
+Damit unsere Komponente über den Installationsassisten installiert werden kann, müssen wir diese in einem Paket anmelden (weitere Informationen auf der zugehörigen [Paketdefinitionen](Paketdefinitionen) Seite).
 Dazu legen wir im Hauptprojekt unter `install/packages/` die Datei `mynewpackage.json` an und kopieren das unten stehende Beispiel hinein.
 
-:exclamation: Achtung: Die Anmeldung als Paket erfolgt im Hauptprojekt `ostepu-core`.
+:exclamation: Achtung: Die Anmeldung als Paket erfolgt im Hauptprojekt `ostepu-core`. Für Ihre lokale Installation können Sie die Paketdefinition natürlich
+einfach direkt in den Ordner `install/packages` hinterlegen.
 
 ``` JSON
 {
@@ -52,7 +53,7 @@ Nach diesem Abschnitt wird Ihr Repository die Dateien `Component.json`, `Command
 #### Component.json
 
 Zunächst müssen wir unsere Komponente beschreiben. Dazu tragen Sie die unten stehenden Zeilen in Ihre `Component.json` ein. Sie finden weitere Informationen auf der
-entsprechenden Wiki-Seite. 
+entsprechenden [Komponentendefinitionen](Komponentendefinitionen) Seite. 
 
 ``` JSON
 {
@@ -128,7 +129,7 @@ er wird durch die `Model.php` bereitgestellt.
 #### Commands.json
 
 Nun wollen wir die Befehle beschreiben, welche unsere Komponente `myNewComponent` dem restlichen System anbieten möchte. Dazu legen Sie die Datei
-`Commands.json` an und kopieren die Beispielbeschreibung hinein (weitere Informationen finden Sie auf der entsprechenden Wiki-Seite).
+`Commands.json` an und kopieren die Beispielbeschreibung hinein (weitere Informationen finden Sie auf der entsprechenden [Aufrufdefinitionen](Aufrufdefinitionen) Seite).
 
 ``` JSON
 [
@@ -160,8 +161,11 @@ Nun wollen wir die Befehle beschreiben, welche unsere Komponente `myNewComponent
 Die Definition der aufrufbaren Befehle (`Commands.json`) enthält nun:
 
 - `GET /hello/user/:uid` Dieser Aufruf soll einen Nutzer begrüßen
-- `POST` platform Dieser Aufruf wird aufgerufen, wenn sich unsere Komponente in der Plattform einrichten soll
+- `POST /platform` Dieser Aufruf wird aufgerufen, wenn sich unsere Komponente in der Plattform einrichten soll
 - `GET /view/button/help` wir wollen HTML-Code liefern, welcher in einem Template der Benutzerschicht eine Hilfe-Schaltfläche zeichnet.
+
+:exclamation: Achtung: Diese Aufrufe wurden hier nur beispielhaft verwendet, Sie müssen also keinen dieser Aufrufe später in Ihrer
+Komponente verwenden (bieten Sie keine Aufrufe an, die keinen Nutzen haben)
 
 #### .htaccess
 
@@ -177,6 +181,9 @@ RewriteRule ^ index.php [QSA,L]
 
 #### index.php
 
+In der `.htaccess` hatten wir definiert, dass alle Aufrufe auf die `index.php` umgeleitet werden. Diese soll nun unsere eigentliche Komponente aufrufen.
+Die hauptsächliche Inhalt befindet sich dabei in `myNewComponent.php`.
+
 ``` PHP
 <?php
 require_once ( dirname( __FILE__ ) . '/myNewComponent.php' );
@@ -185,3 +192,64 @@ new myNewComponent();
 ```
 
 #### die Komponentendatei (.php)
+
+Die eigentliche Funktionalität der Komponente tragen Sie nun in Ihre `myNewComponent.php` ein. Sie können den Quelltext natürlich auch in
+kleinere Dateien zerlegen und per `include` einbinden.
+
+``` PHP
+<?php
+include_once ( dirname(__FILE__) . '/../../Assistants/Model.php' );
+
+class myNewComponent
+{
+    public function __construct( )
+    {
+        // erzeugt aus der Commands.json und Component.json unsere Komponente und ruft diese auf
+        $component = new Model('', dirname(__FILE__), $this);
+        $component->run();
+    }
+
+    // die Namen der Methoden ergeben sich aus den 'name' Attributen der Commands.json
+    public function getHello( $callName, $input, $params = array())
+    {
+        $uid = $params['uid'];
+        $positive = function($input){
+            $userData = json_decode($input, true);
+            return Model::isOk('Hallo '.$userData['firstName']);
+        };
+
+        $negative = function(){
+            return Model::isOk('Ich kenne Sie nicht!!!'); 
+        };
+
+        // Hier wird der Ausgang 'getUser' aufgerufen und in den callback Funktionen behandelt.
+        // Das Ziel von 'getUser' wurde in der Component.json definiert.
+        return Model::call('getUser', array('userid'=>$uid), '', 200, $positive, array(), $negative, array(), null);
+    }
+
+    // wird durch den Installationsassistenten beim Anlegen der Plattform aufgerufen
+    public function addPlatform( $callName, $input, $params = array())
+    {
+        // schreibt den Zeitstempel in eine Datei
+        file_put_contents('created.dat', microtime(true));
+        return Model::isCreated(''); // Rückgabe '' mit Status 201
+    }
+
+    // erzeugt eine Hilfe-Schaltfläche
+    public function getHelpButton( $callName, $input, $params = array())
+    {   
+        // gibt HTML-Code für eine Schaltfläche zurück (Status 200)
+        $URL = 'https://github.com/ostepu/ostepu-core/wiki/Komponenten-erstellen';
+        $content = "<li><a href='{$URL}' class='plain image-button exercise-sheet-images' target='popup' onclick=\"window.open('{$URL}', 'popup', 'width=700,height=600,scrollbars=yes,location=no,directories=no,menubar=no,toolbar=no,status=no,resizable=yes')\" title='info' target='_blank'>meineHilfe</a></li>";
+        return Model::isOk($content);
+    }
+}
+```
+
+Nun führen Sie die Komponenteninstallation des Installationsassistenten aus. Danach können wir (lokal) aufrufen:
+
+`http://localhost/uebungsplattform/vendor/myNewComponent/hello/user/1`
+
+Wenn der Nutzer mit der `ID=1` in unserer Plattform existiert, dann wird uns `myNewComponent` beispielweise
+sowas zurückmelden wie: `Hallo Till`
+
