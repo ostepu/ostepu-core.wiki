@@ -78,6 +78,65 @@ Dieses Profil enthält die Befehle von `readonly` und zusätzlich auch schreiben
 
 Das Profil `develop` umfasst die Befehle von `general` und auch die Systemaufrufe der Komponenten, über welche die Installation dieser vorgenommen werden.
 
+##### Komponentenaufrufe in die Standardprofile eintragen
+
+Die Komponenten können ihre Befehle auch direkt in die Standardprofile oder andere Profile eintragen (auch selbst erstellte). Dazu gibt es im
+Installationsassistenten ein entsprechendes Segment, welches mit der Komponente `TApiConfiguration` arbeitet und darüber externe
+Profildefinitionen einsammelt und merged.
+
+Sie müssen dazu zunächst die Definition Ihrer Komponente (siehe [Komponentendefinitionen](Komponentendefinitionen)) erweitern und dafür sorgen, dass `TApiConfiguration` sie über dessen Ausgang `getComponentProfiles` aufruft.
+
+``` JSON
+"connector": [
+    {
+        "name": "getComponentProfiles",
+        "target": "TApiConfiguration"
+    }
+]
+```
+*Auszug aus der DB/CSystem/Component.json
+
+Nun müssen wir den benötigten Befehl `GET /api/profiles` auch in unserer Komponente anbieten, sodass dazu die `Commands.json` angepasst werden muss (siehe [Aufrufdefinitionen](Aufrufdefinitionen)).
+
+``` JSON
+{
+    "name": "getApiProfiles",
+    "outputType": "GateProfile",
+    "inputType": "",
+    "method": "GET",
+    "path": "/api/profiles"
+}
+    ```
+*Auszug aus der DB/CSystem/Commands.json
+
+Wir können jetzt in die Hauptdatei unserer Komponente die Methode `getApiProfiles` mit dem Rückgabetyp `GateProfile` (als Array) einbauen.
+    
+``` PHP
+public function getApiProfiles( $callName, $input, $params = array() )
+{   
+    // wir wollen den Namen unserer Komponente nicht immer schreiben müssen, daher speichern wir ihn hier in $myName
+    $myName = $this->_component->_conf->getName();
+    // Sie können damit auch Profile/Regeln für andere Komponenten definieren und übermitteln
+    
+    $profiles = array();
+    $profiles['readonly'] = GateProfile::createGateProfile(null,'readonly'); // für das readonly-Profil
+    
+    // hier wird der einzige Befehl dieser Komponente als erlaubte Regel aufgenommen (GET /timestamp)
+    $profiles['readonly']->addRule(GateRule::createGateRule(null,'httpCall',$myName,'GET /timestamp',null));
+    
+    $profiles['general'] = GateProfile::createGateProfile(null,'general');
+    $profiles['general']->setRules($profiles['readonly']->getRules()); // übernimmt alle aus readonly
+    
+    $profiles['develop'] = GateProfile::createGateProfile(null,'develop');
+    $profiles['develop']->setRules(array_merge($profiles['general']->getRules(), $this->_component->_com->apiRulesDevelop($myName))); // übernimmt alle aus general
+
+    $profiles['public'] = GateProfile::createGateProfile(null,'public');
+    $profiles['public']->addRule(GateRule::createGateRule(null,'httpCall',$myName,'GET /timestamp',null));
+    return Model::isOk(array_values($profiles));
+}
+```
+*Auszug aus der DB/CSystem/CSystem.php*
+
 ### Authentifizierungsmethoden
 
 Damit ein Befehl ausgelöst werden kann, muss eine entsprechende Anmeldung bei CGate erfolgen. Man kann also Profile und Regeln anlegen, welche aber ohne eine konkrete Authentifizierung nicht funktionsfähig sind.
