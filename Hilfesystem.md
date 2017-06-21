@@ -15,7 +15,7 @@ hinaus natürlich auch jede andere Art von Datei nutzen).
 
 ## Schaltflächen für Hilfeseiten
 
-Sie können eigene Schaltflächen in Ihre Templates einbauen, indem Sie die vorgefertigte Fuktion aus der `UI/include/Helpers.php` verwenden.
+Sie können eigene Schaltflächen in Ihre Templates einbauen, indem Sie die vorgefertigte Funktion `MakeInfoButton` aus der `UI/include/Helpers.php` verwenden.
 
 [[Hilfesystem/B.png]]
 
@@ -72,5 +72,8 @@ Die Dateien zu unserem Beispiel liegen bei der Komponente `CUIHelp` und haben da
 - DB/CUIHelp/help/page_admin_courseManagement_addUserC_de.png
 - DB/CUIHelp/help/page_admin_courseManagement_addUserD_de.png
 - DB/CUIHelp/help/page_admin_courseManagement_addUserE_de.png
+
+Der Dateiname `page_admin_courseManagement_addUser_de.md` setzt sich dabei wie nachfolgend zusammen:
+`ORDNERA_ORDNERB_..._DATEINAME_SPRACHE.ENDUNG`
 
 
