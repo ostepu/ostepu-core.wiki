@@ -1,6 +1,18 @@
-## das globale LogLevel einstellen
+Die Plattform enthält eine Logger-Klasse, welche genutzt werden sollte (`Assistants/Logger.php`).
 
-siehe #308
+## Das globale LogLevel einstellen
+
+Sie können das LogLevel für die gesamte Plattform über den Installationsassistenten (`install/install.php`) konfigurieren.
+
+[[Logger/LogLevelEinstellen.png]]
+
+Dabei wird dieser Wert beim Installieren der Plattform (`Plattform`-&gt;`Plattform anlegen`) an alle Komponenten und
+die `UI/Include/Config.php` verteilt.
+
+``` PHP
+$logLevel = '1'; // ERROR, entsprechend Assistants/Logger.php
+```
+*Auszug aus UI/Include/Config.php*
 
 ## Den Logger nutzen
 
