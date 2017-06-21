@@ -94,7 +94,7 @@ Sie müssen dazu zunächst die Definition Ihrer Komponente (siehe [Komponentende
     }
 ]
 ```
-*Auszug aus der DB/CSystem/Component.json
+*Auszug aus der DB/CSystem/Component.json*
 
 Nun müssen wir den benötigten Befehl `GET /api/profiles` auch in unserer Komponente anbieten, sodass dazu die `Commands.json` angepasst werden muss (siehe [Aufrufdefinitionen](Aufrufdefinitionen)).
 
@@ -107,7 +107,7 @@ Nun müssen wir den benötigten Befehl `GET /api/profiles` auch in unserer Kompo
     "path": "/api/profiles"
 }
 ```
-*Auszug aus der DB/CSystem/Commands.json
+*Auszug aus der DB/CSystem/Commands.json*
 
 Wir können jetzt in die Hauptdatei unserer Komponente die Methode `getApiProfiles` mit dem Rückgabetyp `GateProfile` (als Array) einbauen.
     
