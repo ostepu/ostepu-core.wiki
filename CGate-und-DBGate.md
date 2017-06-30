@@ -151,7 +151,7 @@ Sie müssen grundsätzlich die `GP_id` angeben, welche eine ID eines `gateprofil
 
 #### keine Authentifizierung
 
-Wenn man für seine Befehle keine zusätzliche Authentifizierung möchte, so kann man `noAuth` wählen.
+Wenn man für seine Befehle keine zusätzliche Authentifizierung (`GA_type = noAuth`) möchte, so kann man `noAuth` wählen.
 
 [[CGate/gateauthNoAuth.png]]
 
@@ -159,7 +159,7 @@ Dabei sind natürlich trotzdem nur die festgelegten Regeln der `gateRule` über 
 
 #### die HTTP-Authentifizierung
 
-Die Verwendung der HTTP-Authentifizierung stellt eine Kombination aus Nutzername und Passwort dar, dabei ist zu beachten, dass das Passwort hierbei im Klartext in der Tabelle gespeichert ist.
+Die Verwendung der HTTP-Authentifizierung (`GA_type = httpAuth`) stellt eine Kombination aus Nutzername und Passwort dar, dabei ist zu beachten, dass das Passwort hierbei im Klartext in der Tabelle gespeichert ist.
 
 [[CGate/gateauthHttpAuth.png]]
 
@@ -169,7 +169,7 @@ Sie finden weitere Informationen zu diesem Zugangsverfahren unter https://de.wik
 
 #### ein Token
 
-Die Authentifizierung über ein Token erfolgt, indem Sie den Token unter `GA_login` im Header Ihrer Anfrage unter `PRIVATE-TOKEN` übermitteln.
+Die Authentifizierung (`GA_type = tokenAuth`) über ein Token erfolgt, indem Sie den Token unter `GA_login` im Header Ihrer Anfrage unter `PRIVATE-TOKEN` übermitteln.
 
 [[CGate/gateauthTokenAuth.png]]
 
